@@ -16,24 +16,9 @@
 
 """In-hand ball rotation with a world-model policy (InHandRotationWorldModel)."""
 
-import sys
 from pathlib import Path
 
 from source import SRC_PATH
 
 REPO_ROOT = SRC_PATH.parent
 LOG_ROOT = Path("logs/in_hand_rotation_world_model")
-
-THIRD_PARTY_SRC = (REPO_ROOT / "third_party/in_hand_rotation_mjlab/src",)
-
-# The learner package pins other torch / mujoco-warp versions, so it is imported from its source, not installed.
-for _src in THIRD_PARTY_SRC:
-    if _src.is_dir() and str(_src) not in sys.path:
-        sys.path.insert(0, str(_src))
-
-
-def require_third_party():
-    """Raise with the setup command when a learner submodule is missing."""
-    missing = [str(src.parent.relative_to(REPO_ROOT)) for src in THIRD_PARTY_SRC if not src.is_dir()]
-    if missing:
-        raise SystemExit(f"{', '.join(missing)} missing. Run: git submodule update --init {' '.join(missing)}")

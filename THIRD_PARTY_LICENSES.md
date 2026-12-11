@@ -150,16 +150,20 @@ XM335 identification handoff, controller contract `xm335_p256_slew_v1`.
 
 ## InHandRotationWorldModel: in-hand-rotation-mjlab
 
-`source/tasks/in_hand_rotation_world_model` (HX5 tennis-ball spin with a world-model policy) uses an Apache-2.0
-project, pinned as a submodule and imported from its `src` directory at run time:
+`source/tasks/in_hand_rotation_world_model` (HX5 tennis-ball spin with a world-model policy) includes code adapted
+from an Apache-2.0 project, [Msornerrrr/in-hand-rotation-mjlab](https://github.com/Msornerrrr/in-hand-rotation-mjlab)
+at `0ab03eb`. Its license is the same Apache License 2.0 as this repository ([LICENSE](LICENSE)); the project has no
+NOTICE file.
 
-- [Msornerrrr/in-hand-rotation-mjlab](https://github.com/Msornerrrr/in-hand-rotation-mjlab) at `0ab03eb` in
-  `third_party/in_hand_rotation_mjlab`; [LICENSE](third_party/in_hand_rotation_mjlab/LICENSE) retained. The world
-  model, actor, critic and replay buffer are used unchanged. `train.py` is derived from its `scripts/wm/train_yaw.py`
-  (world-model fit, imagined-return actor update, TD(lambda) critic), and `world_model.py` follows the task interface
-  of its `world_model/gear_yaw.py`.
+- `networks.py`: the world model, state error, actor, critic, MLP and quaternion helpers of its
+  `world_model/model.py` and `world_model/policy.py`, and `state_slices` of `world_model/record.py`.
+- `replay.py`: its `world_model/replay.py`.
+- `train.py`: derived from its `scripts/wm/train_yaw.py` (world-model fit, imagined-return actor update, TD(lambda)
+  critic).
+- `world_model.py`: follows the task interface of its `world_model/gear_yaw.py`.
 
-Each derived file names its source in the license header. The other source files of the task are ROBOTIS code.
+Only the parts the task uses are copied. Each adapted file keeps the original copyright and names its source in its
+docstring. The other source files of the task are ROBOTIS code.
 
 The repository includes the HX5-D20 Rev.3 [tennis-spin task data](source/assets/motions/HX5_D20_rev3/tennis_spin/tennis_spin.npz).
 This file contains the retargeted right-hand reference motion, the ball target and the hand and ball start states.

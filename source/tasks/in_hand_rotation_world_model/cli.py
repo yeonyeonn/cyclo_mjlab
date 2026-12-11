@@ -20,14 +20,13 @@ import argparse
 from datetime import datetime
 from pathlib import Path
 
-from . import LOG_ROOT, require_third_party
+from . import LOG_ROOT
 from .config import TASKS
 from .hand import FIRMWARE_KP
 
 
 def main(action, argv):
     """Run a train, play or export command."""
-    require_third_party()
     parser = argparse.ArgumentParser(prog=f"{action}.py")
     parser.add_argument("task", choices=sorted(TASKS))
     if action == "train":

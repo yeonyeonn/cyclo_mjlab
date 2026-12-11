@@ -1,5 +1,5 @@
+# Copyright 2026 The in-hand-rotation-mjlab Authors.
 # Copyright 2026 ROBOTIS CO., LTD.
-# Copyright 2026 The in-hand-rotation-mjlab Authors
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -13,13 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Author: Dayeon Woo
-#
-# This file includes modifications by ROBOTIS CO., LTD. to code derived
-# from Msornerrrr/in-hand-rotation-mjlab (scripts/wm/train_yaw.py), licensed under the
-# Apache License 2.0. See THIRD_PARTY_LICENSES.md for details.
+# Authors: The in-hand-rotation-mjlab Authors, Dayeon Woo
 
-"""World-model policy training of the InHandRotationWorldModel tasks."""
+"""World-model policy training of the InHandRotationWorldModel tasks.
+
+Adapted from in-hand-rotation-mjlab scripts/wm/train_yaw.py (0ab03eb).
+"""
 
 import argparse
 import json
@@ -28,9 +27,6 @@ from pathlib import Path
 
 import torch
 import torch.nn.functional as F
-from in_hand_rotation_mjlab.world_model.model import StateError, WMConfig, WorldModel
-from in_hand_rotation_mjlab.world_model.policy import Actor, Critic
-from in_hand_rotation_mjlab.world_model.replay import Replay
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.managers.recorder_manager import RecorderTerm, RecorderTermCfg
 from mjlab.utils.lab_api.math import quat_apply_inverse
@@ -38,7 +34,9 @@ from mjlab.utils.lab_api.math import quat_apply_inverse
 from .config.task_spec import TaskSpec
 from .env_cfg import make_env_cfg
 from .hand import FIRMWARE_KP, LINK_NAMES
+from .networks import Actor, Critic, StateError, WMConfig, WorldModel
 from .policy_bundle import export_run_policy, sim2real_config, write_sim2real
+from .replay import Replay
 from .world_model import MEM_DIM, CollisionHead, M, TennisWorldModelTask
 
 LOG_KEYS = ("wm", "term", "J", "imag_r", "v", "gn", "surv", "H", "wm_ball_mm", "wm_q_deg", "coll_prec", "coll_rec",

@@ -45,18 +45,9 @@ def test_export_dispatch_knows_the_family():
     assert export.EXPORTERS[FAMILY] == "source.tasks.in_hand_rotation_world_model.export"
 
 
-def test_task_listing_does_not_import_the_learner_packages():
+def test_task_listing_does_not_import_the_learner():
     code = (
         "import sys; from source.tasks.in_hand_rotation_world_model.config import TASKS; "
-        "assert TASKS; assert 'in_hand_rotation_mjlab' not in sys.modules"
+        "assert TASKS; assert 'source.tasks.in_hand_rotation_world_model.networks' not in sys.modules"
     )
     subprocess.run([sys.executable, "-c", code], check=True)
-
-
-def test_missing_submodule_has_setup_hint(monkeypatch):
-    import source.tasks.in_hand_rotation_world_model as package
-
-    missing = package.REPO_ROOT / "third_party/not_checked_out/src"
-    monkeypatch.setattr(package, "THIRD_PARTY_SRC", (package.REPO_ROOT / "third_party/in_hand_rotation_mjlab/src", missing))
-    with pytest.raises(SystemExit, match="git submodule update --init third_party/not_checked_out"):
-        package.require_third_party()

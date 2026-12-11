@@ -13,16 +13,13 @@
 # limitations under the License.
 #
 # Author: Dayeon Woo
-#
-# Additional notices:
-# The actor network comes from Msornerrrr/in-hand-rotation-mjlab, licensed under the
-# Apache License 2.0. See THIRD_PARTY_LICENSES.md for details.
 
 """Trained actor in torch for simulation and in numpy for deployment."""
 
 import numpy as np
 import torch
-from in_hand_rotation_mjlab.world_model.policy import Actor
+
+from .networks import Actor
 
 
 def load_actor(path) -> Actor:

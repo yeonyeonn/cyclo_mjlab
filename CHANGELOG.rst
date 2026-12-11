@@ -9,7 +9,7 @@ Changelog for package cyclo_mjlab
 * Added ``make_task_data.py``, which builds the task data (looped 50 Hz reference, HORA-style start states, ball target, fingertip contact offsets, the per-finger contact target set by each finger's role, and the spin target measured from a top-view video of the human hand) from a retargeted clip at its recorded frame rate and that video.
 * The policy step comes from the task data's frame time, the fingertip contact reward uses the contact offsets and contact targets of the task data, and the spin rewards use its spin target, instead of fixed values.
 * Added CLI, task-data, firmware-gain and deployment-export tests for InHandRotationWorldModel.
-* Added in-hand-rotation-mjlab as a submodule and updated the robotis_hand submodule to the Rev.3 MuJoCo model.
+* Added the world-model learner parts adapted from in-hand-rotation-mjlab (``networks.py``, ``replay.py``) to the task and updated the robotis_hand submodule to the Rev.3 MuJoCo model.
 * Contributors: Dayeon Woo
 
 1.1.4 (2026-12-09)

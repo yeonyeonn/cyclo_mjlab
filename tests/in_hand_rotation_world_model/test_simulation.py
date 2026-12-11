@@ -86,8 +86,7 @@ def test_play_gain_override(play_env):
 
 
 def test_numpy_policy_matches_the_actor():
-    from in_hand_rotation_mjlab.world_model.policy import Actor
-
+    from source.tasks.in_hand_rotation_world_model.networks import Actor
     from source.tasks.in_hand_rotation_world_model.policy import NumpyPolicy
 
     torch.manual_seed(0)
@@ -99,8 +98,7 @@ def test_numpy_policy_matches_the_actor():
 
 
 def test_export_writes_the_deployment_contract(tmp_path):
-    from in_hand_rotation_mjlab.world_model.policy import Actor
-
+    from source.tasks.in_hand_rotation_world_model.networks import Actor
     from source.tasks.in_hand_rotation_world_model.export import DEPLOY_FORMAT, export
 
     torch.manual_seed(0)

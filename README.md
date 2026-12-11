@@ -248,7 +248,7 @@ checkpoint files.
 ### InHandRotationWorldModel
 
 The HX5-D20 Rev.3 right hand, palm up, spins a tennis ball while following a retargeted human reference. The policy
-is trained with the world-model learner of in-hand-rotation-mjlab, with the joints driven by the XM335 BAM model at
+is trained with a world-model learner adapted from in-hand-rotation-mjlab, with the joints driven by the XM335 BAM model at
 the firmware P gain 400 (`model:=hx5_d20_rev3` launch). It needs all submodules
 (`git submodule update --init --recursive`), since the task registry also loads the K1 and SuperMimic tasks.
 The reference motion, ball target and start states are one file in the repository
@@ -440,7 +440,7 @@ reference-data and external-weight rights are described separately in
 - **HybridRobotics/SuperMimic**: Apache License 2.0 with BSD-3-Clause math notices;
   original license, acknowledgements and modification record in
   [third_party/supermimic/PATCHES.md](third_party/supermimic/PATCHES.md)
-- **Msornerrrr/in-hand-rotation-mjlab**: Apache License 2.0, original
-  [LICENSE](third_party/in_hand_rotation_mjlab/LICENSE); see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+- **Msornerrrr/in-hand-rotation-mjlab**: Apache License 2.0; adapted files are listed in
+  [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 - **fuyichen0725/blinkmimic**: [MIT](third_party/blinkmimic/LICENSE), with original
   [InstantTrack / supermimic_vibed notices](third_party/blinkmimic/THIRD_PARTY_NOTICES.md).

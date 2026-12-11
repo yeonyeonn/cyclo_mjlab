@@ -1,7 +1,7 @@
 # InHandRotationWorldModel: HX5 tennis-ball spin with a world-model policy
 
 The HX5-D20 hand, palm up, spins a tennis ball about the vertical axis while following a retargeted human
-reference clip. The policy is trained with the world-model learner of
+reference clip. The policy is trained with a world-model learner adapted from
 [in-hand-rotation-mjlab](https://github.com/Msornerrrr/in-hand-rotation-mjlab) (SuperMimic style: the actor is
 trained by backpropagating imagined returns through a learned differentiable model). The policy outputs a filtered
 joint offset on top of the reference motion.
@@ -162,11 +162,14 @@ weights, and replays the numpy computation against the simulator step by step.
 | `env_cfg.py` | `make_env_cfg(TaskSpec)`: scene, observation, action, rewards, events and terminations |
 | `mdp/` | reference playback, offset action, rewards and terminations, start-state reset, palm tilt |
 | `world_model.py` | the task as the world-model learner sees it: state, memory, rewards, termination, policy input |
+| `networks.py` | world model, state error, actor and critic networks |
+| `replay.py` | GPU replay ring of collected steps |
 | `train.py` | data collection, world-model / actor / critic / collision-head updates, `--check` |
 | `play.py` | evaluation metrics and video |
 | `export.py`, `policy.py` | deployment export, actor loading |
 
-Files derived from in-hand-rotation-mjlab name their source in the license header; see `THIRD_PARTY_LICENSES.md`.
+Files adapted from in-hand-rotation-mjlab keep its copyright and name their source in the module docstring; see
+`THIRD_PARTY_LICENSES.md`.
 
 Trained weights and exported deployment files are not part of this repository.
 

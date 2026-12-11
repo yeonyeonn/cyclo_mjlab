@@ -13,24 +13,20 @@
 # limitations under the License.
 #
 # Author: Dayeon Woo
-#
-# Additional notices:
-# The task interface follows Msornerrrr/in-hand-rotation-mjlab
-# (world_model/gear_yaw.py) and uses its world model, actor and replay modules,
-# licensed under the Apache License 2.0. See THIRD_PARTY_LICENSES.md for details.
 
-"""InHandRotationWorldModel task interface of the in-hand-rotation-mjlab world model."""
+"""InHandRotationWorldModel task interface of the world model.
+
+The interface follows in-hand-rotation-mjlab world_model/gear_yaw.py (0ab03eb).
+"""
 
 import mujoco
 import torch
-from in_hand_rotation_mjlab.world_model.model import quat_to_rot6d
-from in_hand_rotation_mjlab.world_model.policy import mlp
-from in_hand_rotation_mjlab.world_model.record import state_slices
 from mjlab.utils.lab_api.math import quat_apply, quat_apply_inverse, quat_conjugate, quat_mul, quat_unique
 
 from .hand import LINK_NAMES, ball_radius, PALM, Q_NOISE, QD_NOISE
 from .mdp import rewards as R
 from .mdp.actions import filtered_offset
+from .networks import mlp, quat_to_rot6d, state_slices
 
 MEMORY = (("r", 20), ("r1", 20), ("a1", 20), ("a2", 20), ("ema", 1), ("contact", 5), ("age", 1), ("time", 1),
           ("start", 1), ("end", 1), ("bias", 20))
